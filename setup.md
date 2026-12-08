@@ -29,7 +29,7 @@ running, the MCP server opens the project there on the first request.
 | What | Needed for |
 | --- | --- |
 | Windows with TcPkg and TwinCAT 3.1 XAE in TwinCAT XAE Shell or Visual Studio 2017 to 2026 | every host |
-| TwinCAT 3 CoAgent (`tcpkg install TE1700.CoAgent.XAE`) with an LLM provider set up | CoAgent |
+| TwinCAT 3 CoAgent 0.9.61 or newer (`tcpkg install TE1700.CoAgent.XAE`) with an LLM provider set up | CoAgent |
 | Visual Studio 2022 (17.14 or newer) or 2026 with GitHub Copilot, signed in | Copilot in Visual Studio |
 | VS Code with GitHub Copilot, signed in | Copilot in VS Code |
 | Claude Code, signed in | Claude Code |
@@ -43,7 +43,7 @@ The package brings Node.js and the TwinCAT HMI Engineering version it needs.
 | TwinCAT XAE Shell (32/64-bit) | CoAgent only (no Copilot in XAE Shell) | Claude Code, Copilot in VS Code |
 | Visual Studio 2017 / 2019 | CoAgent only | Claude Code, Copilot in VS Code |
 | Visual Studio 2022 | CoAgent; Copilot 17.14+ with tools only, no agent | Claude Code, Copilot in VS Code |
-| Visual Studio 2026 | CoAgent; Copilot with the `TcHmi` agent (April 2026 update or newer) | Claude Code, Copilot in VS Code |
+| Visual Studio 2026 | CoAgent; Copilot with the `tchmi` agent (April 2026 update or newer) | Claude Code, Copilot in VS Code |
 
 ## TwinCAT CoAgent
 
@@ -59,7 +59,7 @@ The package brings Node.js and the TwinCAT HMI Engineering version it needs.
 2. Open **Copilot Chat** and switch to **Agent** mode.
 3. Switch on `hmi` in the tools button. Visual Studio keeps a new MCP server off until it
    is switched on, and remembers the choice.
-4. In Visual Studio 2026, select **TcHmi** (HMI Designer) in the agent picker. Visual
+4. In Visual Studio 2026, select **tchmi** (HMI Designer) in the agent picker. Visual
    Studio 2022 has no agent, so the prompt needs to be more specific.
 5. Ask, for example: *Which controls can I use in this project?*
 
@@ -69,7 +69,7 @@ Copilot asks before it runs a tool.
 
 1. Open the HMI project in Visual Studio or XAE Shell.
 2. Run **MCP: List Servers** in VS Code and start `hmi` if it is stopped.
-3. Open the Chat view, choose **Agent**, then **TcHmi**.
+3. Open the Chat view, choose **Agent**, then **tchmi**.
 
 ## Claude Code
 
@@ -79,12 +79,12 @@ Copilot asks before it runs a tool.
 3. Start Claude Code as the HMI Designer:
 
    ```powershell
-   claude --agent TcHmi
+   claude --agent tchmi
    ```
 
-   Or start `claude` and ask: *Use the TcHmi agent to add a start button for MAIN.bStart.*
+   Or start `claude` and ask: *Use the tchmi agent to add a start button for MAIN.bStart.*
 
-In a session, `/mcp` shows the server and `/agents` lists `TcHmi` and the three agents it
+In a session, `/mcp` shows the server and `/agents` lists `tchmi` and the three agents it
 delegates to. Claude Code asks before it runs a tool.
 
 ## More than one HMI project
@@ -153,16 +153,16 @@ A registration made for a single solution stays: delete the `hmi` entry from the
 | Copilot shows no MCP servers at all | The organization's *MCP servers in Copilot* policy may be off; ask the GitHub admin. |
 | Every page change is refused | An IDE runs, but not with this HMI project, or its HMI server is not running. Open the HMI project there. |
 | Every page change times out: `Timeout: no designer answered ... on ws://...` | The server attached to another project's HMI server. Close the other HMI project ([more than one HMI project](#more-than-one-hmi-project)). |
-| Install: `Running as SYSTEM` | Install again from a user account. |
-| Install: `No node.exe found` | `tcpkg repair Node.js.Beckhoff`, then `tcpkg repair TwinCAT.HMI.MCP`. |
+| Install: `... not as SYSTEM` | Install again from a user account. |
+| The host cannot start `node` | `tcpkg repair Node.js.Beckhoff`, then `tcpkg repair TwinCAT.HMI.MCP`. |
 
 ## The agents
 
 | Agent | Shown as | Does |
 | --- | --- | --- |
-| `TcHmi` | HMI Designer | Projects, pages, controls, layout, variables, themes, NuGet packages; hands work to the three below |
-| `TcHmi-serveragent` | HMI Server | Server configuration, users, alarms, audit trail, extension symbols |
-| `TcHmi-javascript` | HMI JavaScript | JavaScript for control actions and project files |
-| `TcHmi-extensiongenerator` | HMI Extension Generator | Server extensions in Node.js or C# |
+| `tchmi` | HMI Designer | Projects, pages, controls, layout, variables, themes, NuGet packages; hands work to the three below |
+| `tchmi-serveragent` | HMI Server | Server configuration, users, alarms, audit trail, extension symbols |
+| `tchmi-javascript` | HMI JavaScript | JavaScript for control actions and project files |
+| `tchmi-extensiongenerator` | HMI Extension Generator | Server extensions in Node.js or C# |
 
 Always start with **HMI Designer**. It delegates by itself.
