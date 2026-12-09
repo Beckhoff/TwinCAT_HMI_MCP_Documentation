@@ -10,7 +10,7 @@ and the **HMI Designer** agent with the AI hosts available on the machine:
 ## Quick start
 
 1. Install the AI hosts to be used. The package registers only the hosts it finds; for a
-   host added later, [reinstall the package](#update-and-uninstall).
+   host added later, see [Update and uninstall](#update-and-uninstall).
 2. Install the package and accept the disclaimer:
 
    ```powershell
@@ -127,12 +127,15 @@ Update the package:
 tcpkg upgrade TwinCAT.HMI.MCP
 ```
 
-A host installed later needs a reinstall of the package:
+A host installed later gets the server, agents and skills with:
 
 ```powershell
-tcpkg uninstall TwinCAT.HMI.MCP
-tcpkg install TwinCAT.HMI.MCP
+agenttools sync hmi --tags
 ```
+
+The package installs `agenttools` and adds it to `PATH`. If the command is not found, the
+shell was opened before the install: open a new shell, or call
+`%LOCALAPPDATA%\Programs\Beckhoff\AgentTools\agenttools.exe`.
 
 Uninstalling removes the server, its registration in every host and the agent and skill
 files:
