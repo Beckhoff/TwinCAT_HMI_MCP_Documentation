@@ -111,8 +111,7 @@ the model:
 | Complex, well designed HMIs | Claude Opus or Claude Sonnet |
 | Smaller components | Claude Haiku |
 
-Choose a model with image input: the agent checks its layouts in a rendered preview, and
-camera images are returned as pictures.
+Choose a model with image input: the agent checks its layouts in a rendered preview.
 
 The model is selected in the host:
 [CoAgent](https://infosys.beckhoff.com/content/1033/te1700_tc3_coagent/22086553099.html),

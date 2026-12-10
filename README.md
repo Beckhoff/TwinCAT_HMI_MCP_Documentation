@@ -42,3 +42,4 @@ Prompts and tool results go to the language model the AI host is set up with.
 - [User guide](user-guide.md)
   - [Walkthrough](user-guide.md#walkthrough)
   - [Features](user-guide.md#features)
+  - [Tools](user-guide.md#tools)

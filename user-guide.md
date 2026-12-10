@@ -230,10 +230,12 @@ The HMI JavaScript agent writes the code.
 
 - *Create a server extension WeatherService that reads the outside temperature from an HTTP API every minute.*
 - *Create an extension that counts the parts per hour from MAIN.nPartCounter.*
-- *Create a C# extension that converts the batch counters into shift totals.*
+- *Create a Node.js extension that converts the batch counters into shift totals.*
 - *Build an HMI page for the PartCounter extension.*
 
-Extensions are written in Node.js/TypeScript unless the prompt names C# or .NET. An
+Extensions are written in C#/.NET unless the prompt names Node.js, TypeScript or JavaScript.
+Where no C#/.NET extension can be created, as in a Visual Studio without the .NET desktop
+development workload, a prompt that names no language gets a Node.js extension. An
 extension uses what its platform itself has: further npm or NuGet packages are not
 installed.
 
@@ -250,10 +252,6 @@ Server extensions cannot be created in the TwinCAT XAE Shell.
 - *Remove the PartCounter extension* unregisters the extension, removes the HMI project's
   reference to it and deletes its project folder.
 
-### Camera images
-
-- *Show me the image of Camera1. Is the part in position?*
-
 ### Starting over
 
 - *HMI-Clear*
@@ -269,3 +267,40 @@ ask first.
 The server keeps a folder `.hmi` in the HMI project: what the project has installed, and a
 copy of every page as the designer currently holds it. The agents read it first. It is
 ignored by git, rewritten every session and can be deleted at any time.
+
+## Tools
+
+The agents work through these tools of the HMI MCP server. The host shows each call in the
+chat.
+
+| Tool | Does |
+| --- | --- |
+| **Projects and packages** | |
+| `CreateProject` | Creates an HMI project, a Framework project or a server extension project in the open solution. |
+| `GetLoadedHmiInfo` | Reads the open project: the controls on a page, the content pages and the theme. |
+| `NuGetPackage` | Lists, searches, installs and uninstalls the NuGet packages of a project. |
+| `BuildProject` | Builds a project in the IDE that has it open. |
+| **Pages and files** | |
+| `CreateProjectFile` | Creates a content page, view, stylesheet, script or other project file. |
+| `RemoveProjectFile` | Deletes a project file. |
+| `ShowContentPage` | Opens a page in the designer. |
+| `SetLocalizedTexts` | Adds, changes or removes texts in the localization files. |
+| `ClearHMI` | Clears the HMI (see [Starting over](#starting-over)). |
+| **Controls and layout** | |
+| `CreateControls` | Creates controls on a page or in a grid cell. |
+| `CreateGrid` | Divides a page area into columns and rows. |
+| `UpdateControls` | Changes the properties, size and position of existing controls. |
+| `RemoveControls` | Removes controls from a page. |
+| `DescribeControl` | Returns the properties of a control type. |
+| `DraftScreenshot` | Renders a layout preview, planned or as built. |
+| `ChangeTheme` | Switches the theme. |
+| **PLC variables and data** | |
+| `FindVariables` | Finds the variables for a task in the mapped symbols and the PLC. |
+| `ExecuteApiRequest` | Reads, writes and calls HMI server symbols: variables, alarms, audit trail, users. |
+| `GetHistorizedData` | Reads the history of a historized variable. |
+| **Server and extensions** | |
+| `GetServerConfigProperty` | Reads a server configuration property with its schema and current value. |
+| `GetExtensionDocumentation` | Returns the symbols and configuration of a server extension. |
+| `ListCreatedVariables` | Lists the variables of a generated server extension. |
+| `ActivateExtension` | Activates a server extension and waits until it runs. |
+| `RemoveExtension` | Removes a server extension from the server and the project. |
