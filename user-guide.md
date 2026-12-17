@@ -295,7 +295,8 @@ chat.
 | `DraftScreenshot` | Renders a layout preview, planned or as built. |
 | `ChangeTheme` | Switches the theme. |
 | **PLC variables and data** | |
-| `FindVariables` | Finds the variables for a task in the mapped symbols and the PLC. |
+| `ListSymbols` | Lists the PLC programs, GVLs and extensions, and the mapped and unmapped variables below them. |
+| `MapSymbols` | Maps the chosen PLC variables on the server. |
 | `ExecuteApiRequest` | Reads, writes and calls HMI server symbols: variables, alarms, audit trail, users. |
 | `GetHistorizedData` | Reads the history of a historized variable. |
 | **Server and extensions** | |
