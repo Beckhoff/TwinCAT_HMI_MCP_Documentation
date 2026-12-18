@@ -65,6 +65,10 @@ The package brings Node.js and the TwinCAT HMI Engineering version it needs.
 
 Copilot asks before it runs a tool.
 
+Without the agent, Copilot in **Agent** mode loads the `tchmi` skill for HMI work. The skill
+holds the same rules, but Copilot then keeps all of its tools, including search and the
+terminal. Select the agent where it is available.
+
 ## GitHub Copilot in VS Code
 
 1. Open the HMI project in Visual Studio or XAE Shell.
@@ -152,6 +156,8 @@ A registration made for a single solution stays: delete the `hmi` entry from the
 | --- | --- |
 | The host shows no `hmi` server or tools | Restart the host and check the end of the install output: it lists the hosts it registered. |
 | Visual Studio warns *The tool '\*' required by this agent is unavailable because MCP server 'hmi' is disabled* | Switch on `hmi` in the tools button of Copilot Chat. |
+| Visual Studio warns *The tool 'read/readFile' required by this agent is unavailable* | Nothing to do. It is the read tool of VS Code; Visual Studio reads with `view`. |
+| The warning names `view`, `create_file`, `replace_string_in_file` or `multi_replace_string_in_file`, or the agent replies *Warning: this chat has no tool to read files, so the HMI work cannot go on.* | A Visual Studio update renamed its file tools, and the agent cannot read or write project files. Update the `TwinCAT.HMI.MCP` package. Until an update fixes the names, use **Agent** mode without the `tchmi` agent: Copilot then loads the `tchmi` skill and keeps its own file tools, including search and the terminal. |
 | Copilot shows no MCP servers at all | The organization's *MCP servers in Copilot* policy may be off; ask the GitHub admin. |
 | Every page change is refused | An IDE runs, but not with this HMI project, or its HMI server is not running. Open the HMI project there. |
 | Every page change times out: `Timeout: no designer answered ... on ws://...` | The server attached to another project's HMI server. Close the other HMI project ([more than one HMI project](#more-than-one-hmi-project)). |
